@@ -110,3 +110,29 @@ class G1Flat12DofEnvCfg_EVAL(G1Flat12DofEnvCfg_PLAY):
         self.commands.base_velocity.rel_standing_envs = 0.0  # no envs with commands forced to zero
         self.actions.joint_pos.max_delay = 4  # buffer depth; the evaluator fixes the lag explicitly
         self.commands.base_velocity.resampling_time_range = (1e3, 1e3)
+
+
+def _loophole(cfg: G1FlatEnvCfg) -> None:
+    """The run-1 loophole, recreated for the 'how robots learn' video (2026-11-28).
+
+    Same 12-DOF task, but practice only stops if the torso touches the floor (stock) or the body tips
+    past ~46 degrees. No minimum-height termination and no base-height reward: whatever low pose
+    PPO settles into without tipping is the loophole it finds. Not for deployment.
+    """
+    _to_12dof(cfg)
+    cfg.terminations.base_height = None
+    cfg.rewards.base_height = None
+
+
+@configclass
+class G1LoopholeEnvCfg(G1FlatEnvCfg):
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        _loophole(self)
+
+
+@configclass
+class G1LoopholeEnvCfg_PLAY(G1FlatEnvCfg_PLAY):
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        _loophole(self)
