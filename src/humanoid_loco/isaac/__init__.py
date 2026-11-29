@@ -13,6 +13,10 @@ for task_id, cfg in (
     (TASK_EVAL, "G1Flat12DofEnvCfg_EVAL"),
     (TASK_LOOPHOLE, "G1LoopholeEnvCfg"),
     ("HLS-G1-Loophole-Play-v0", "G1LoopholeEnvCfg_PLAY"),
+    ("HLS-G1-KneelLoophole-v0", "G1KneelLoopholeEnvCfg"),
+    ("HLS-G1-KneelLoophole-Play-v0", "G1KneelLoopholeEnvCfg_PLAY"),
+    ("HLS-G1-HipLoophole-v0", "G1HipScoreLoopholeEnvCfg"),
+    ("HLS-G1-HipLoophole-Play-v0", "G1HipScoreLoopholeEnvCfg_PLAY"),
 ):
     gym.register(
         id=task_id,
@@ -21,5 +25,27 @@ for task_id, cfg in (
         kwargs={
             "env_cfg_entry_point": f"{__name__}.env_cfg:{cfg}",
             "rsl_rl_cfg_entry_point": f"{__name__}.agent_cfg:G1Flat12DofPPORunnerCfg",
+        },
+    )
+
+for task_id, cfg in (("HLS-G1-Natural-v0", "G1NaturalEnvCfg"), ("HLS-G1-Natural-Play-v0", "G1NaturalEnvCfg_PLAY")):
+    gym.register(
+        id=task_id,
+        entry_point="isaaclab.envs:ManagerBasedRLEnv",
+        disable_env_checker=True,
+        kwargs={
+            "env_cfg_entry_point": f"{__name__}.natural:{cfg}",
+            "rsl_rl_cfg_entry_point": f"{__name__}.natural:G1NaturalPPORunnerCfg",
+        },
+    )
+
+for task_id, cfg in (("HLS-G1-NaturalV1-v0", "G1NaturalV1EnvCfg"), ("HLS-G1-NaturalV1-Play-v0", "G1NaturalV1EnvCfg_PLAY")):
+    gym.register(
+        id=task_id,
+        entry_point="isaaclab.envs:ManagerBasedRLEnv",
+        disable_env_checker=True,
+        kwargs={
+            "env_cfg_entry_point": f"{__name__}.natural_v1:{cfg}",
+            "rsl_rl_cfg_entry_point": f"{__name__}.natural_v1:G1NaturalV1PPORunnerCfg",
         },
     )

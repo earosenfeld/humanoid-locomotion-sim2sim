@@ -53,6 +53,8 @@ def train(task: str, num_envs: int, max_iterations: int | None, headless: bool, 
     runner = OnPolicyRunner(env, agent_cfg.to_dict(), log_dir=str(log_dir), device=agent_cfg.device)
     dump_yaml(str(log_dir / "params" / "env.yaml"), env_cfg)
     dump_yaml(str(log_dir / "params" / "agent.yaml"), agent_cfg)
+    if os.environ.get("HLS_RESUME"):  # fine-tune a variant from a checkpoint with the same obs/actions
+        runner.load(os.environ["HLS_RESUME"])
     runner.learn(max_iterations or agent_cfg.max_iterations, init_at_random_ep_len=True)
     env.close()
     app.close()

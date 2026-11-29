@@ -136,3 +136,57 @@ class G1LoopholeEnvCfg_PLAY(G1FlatEnvCfg_PLAY):
     def __post_init__(self) -> None:
         super().__post_init__()
         _loophole(self)
+
+
+def _kneel_loophole(cfg: G1FlatEnvCfg) -> None:
+    """Loophole variant with a low hip floor (2026-11-28, guide video v2).
+
+    The plain loophole settles into a hip-slump (pelvis 0.14 m, thighs flat) that reads as lying down,
+    not kneeling. Here practice also stops if the pelvis drops below 0.25 m: the slump and sitting
+    back on the heels terminate, an upright kneel (knees down, pelvis ~0.35 m) does not. The deployed
+    task raises this floor to 0.5 m, which closes the loophole. Not for deployment.
+    """
+    _loophole(cfg)
+    cfg.terminations.base_height = DoneTerm(
+        func=mdp.root_height_below_minimum, params={"minimum_height": 0.25}
+    )
+    # Result (2026-11-28, 1000 its): no loophole at all, every env walks upright. A 0.25 m floor
+    # already closes it; the hip-slump is the only low pose PPO finds. Kept for the record.
+
+
+def _hip_score_loophole(cfg: G1FlatEnvCfg) -> None:
+    """Loophole with the deployed base-height reward kept, only the low-hip termination removed.
+
+    Practice still only stops on torso contact or tipping (the stock run-1 rules), but low hips now cost
+    points every step, so a slump (0.14 m) pays more than an upright kneel (~0.35 m). Not for deployment.
+    """
+    _to_12dof(cfg)
+    cfg.terminations.base_height = None
+
+
+@configclass
+class G1HipScoreLoopholeEnvCfg(G1FlatEnvCfg):
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        _hip_score_loophole(self)
+
+
+@configclass
+class G1HipScoreLoopholeEnvCfg_PLAY(G1FlatEnvCfg_PLAY):
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        _hip_score_loophole(self)
+
+
+@configclass
+class G1KneelLoopholeEnvCfg(G1FlatEnvCfg):
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        _kneel_loophole(self)
+
+
+@configclass
+class G1KneelLoopholeEnvCfg_PLAY(G1FlatEnvCfg_PLAY):
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        _kneel_loophole(self)
