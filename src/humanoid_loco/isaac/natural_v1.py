@@ -153,3 +153,15 @@ class G1NaturalV1PPORunnerCfg(G1FlatPPORunnerCfg):
         self.max_iterations = 2000
         self.save_interval = 50
         self.obs_groups = {"policy": ["policy"], "critic": ["critic"]}
+
+
+@configclass
+class G1NaturalV1EnvCfg_FALL(G1NaturalV1EnvCfg_PLAY):
+    """Playback with no fall terminations, so an untrained policy is filmed falling all the way to the floor."""
+
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        self.terminations.base_height = None
+        self.terminations.bad_orientation = None
+        self.terminations.base_contact = None
+        self.episode_length_s = 60.0

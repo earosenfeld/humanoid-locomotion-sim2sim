@@ -49,3 +49,13 @@ for task_id, cfg in (("HLS-G1-NaturalV1-v0", "G1NaturalV1EnvCfg"), ("HLS-G1-Natu
             "rsl_rl_cfg_entry_point": f"{__name__}.natural_v1:G1NaturalV1PPORunnerCfg",
         },
     )
+
+gym.register(
+    id="HLS-G1-NaturalV1-Fall-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.natural_v1:G1NaturalV1EnvCfg_FALL",
+        "rsl_rl_cfg_entry_point": f"{__name__}.natural_v1:G1NaturalV1PPORunnerCfg",
+    },
+)
