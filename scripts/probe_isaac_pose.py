@@ -33,6 +33,15 @@ names = list(robot.body_names)
 P, Q = [], []
 obs = env.get_observations()
 with torch.inference_mode():
+    # The first episode after the env is built can start from a bad state (2026-11-29: under Moon gravity some
+    # envs spun ~10 rad/s from frame 0; tip-over terminations hide it by resetting at once, the *_FALL tasks
+    # don't). Warm up a few steps, then reset every env through the same path a termination uses.
+    for _ in range(5):
+        env.step(torch.zeros(u.num_envs, u.action_manager.total_action_dim, device=u.device))
+    u._reset_idx(torch.arange(u.num_envs, device=u.device))
+    u.scene.write_data_to_sim()
+    u.sim.forward()
+    obs = env.get_observations()
     for _ in range(steps):
         cmd.vel_command_b[:] = torch.tensor([vx, 0.0, 0.0], device=u.device)
         obs, *_ = env.step(policy(obs))

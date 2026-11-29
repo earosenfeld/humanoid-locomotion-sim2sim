@@ -165,3 +165,47 @@ class G1NaturalV1EnvCfg_FALL(G1NaturalV1EnvCfg_PLAY):
         self.terminations.bad_orientation = None
         self.terminations.base_contact = None
         self.episode_length_s = 60.0
+
+
+MOON_G = 1.62  # m/s^2
+
+
+@configclass
+class G1NaturalV1MoonEnvCfg(G1NaturalV1EnvCfg):
+    """The same walker task under lunar gravity (part 2: can it walk on the Moon?)."""
+
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        self.sim.gravity = (0.0, 0.0, -MOON_G)
+
+
+@configclass
+class G1NaturalV1MoonEnvCfg_PLAY(G1NaturalV1EnvCfg_PLAY):
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        self.sim.gravity = (0.0, 0.0, -MOON_G)
+
+
+@configclass
+class G1NaturalV1MoonEnvCfg_FALL(G1NaturalV1EnvCfg_FALL):
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        self.sim.gravity = (0.0, 0.0, -MOON_G)
+
+
+@configclass
+class G1NaturalV1MoonPPORunnerCfg(G1NaturalV1PPORunnerCfg):
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        self.experiment_name = "g1_moon"
+
+
+@configclass
+class G1NaturalV1MoonEvenEnvCfg(G1NaturalV1MoonEnvCfg):
+    """Moon fine-tune, round 2: the first Moon policy kept speed but one foot did most of the lifting, so the
+    rhythm and air-time rewards are raised to push both feet into an even stride."""
+
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        self.rewards.gait_contact.weight = 1.2
+        self.rewards.feet_air_time.weight = 3.0

@@ -59,3 +59,25 @@ gym.register(
         "rsl_rl_cfg_entry_point": f"{__name__}.natural_v1:G1NaturalV1PPORunnerCfg",
     },
 )
+
+for task_id, cfg in (("HLS-G1-Moon-v0", "G1NaturalV1MoonEnvCfg"), ("HLS-G1-Moon-Play-v0", "G1NaturalV1MoonEnvCfg_PLAY"),
+                     ("HLS-G1-Moon-Fall-v0", "G1NaturalV1MoonEnvCfg_FALL")):
+    gym.register(
+        id=task_id,
+        entry_point="isaaclab.envs:ManagerBasedRLEnv",
+        disable_env_checker=True,
+        kwargs={
+            "env_cfg_entry_point": f"{__name__}.natural_v1:{cfg}",
+            "rsl_rl_cfg_entry_point": f"{__name__}.natural_v1:G1NaturalV1MoonPPORunnerCfg",
+        },
+    )
+
+gym.register(
+    id="HLS-G1-MoonEven-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.natural_v1:G1NaturalV1MoonEvenEnvCfg",
+        "rsl_rl_cfg_entry_point": f"{__name__}.natural_v1:G1NaturalV1MoonPPORunnerCfg",
+    },
+)
