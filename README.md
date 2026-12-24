@@ -62,6 +62,7 @@ Sim-to-sim findings, all measured, all reproducible with one command each:
   kept that tolerance and took MuJoCo push recovery from 90 % falls to 10 %. The two simulators
   agree on the cliff (forward schedule, fall rate vs. action transport delay):
 
+  | policy | simulator | 0 ms | 20 ms | 40 ms | 60 ms | 80 ms |
   |---|---|---|---|---|---|---|
   | no delay | mujoco | 0% | 20% | 100% | 100% | 100% |
   | no delay | isaac | 0% | 0% | 100% | 100% | 100% |
